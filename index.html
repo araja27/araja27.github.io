@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anush S. Rajan — Analytics Portfolio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap');
+:root{
+ --bg:#E2E8E1;--paper:#F3F0E7;--ink:#10201F;--ink-2:#2E3D3A;--ink-3:#4E5E58;--line:rgba(16,32,31,.14);--ghost:#AEB7AD;--gold:#B8862A;--gold-2:#E2B85A;--cobalt:#1F55A8;--emerald:#0E7A5F;--panel:#0F1D1C;--panel-2:#172A28;
+ --ease:cubic-bezier(.2,.7,.1,1);--serif:"Instrument Serif","Times New Roman",Georgia,serif;--g:4.4vw
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+body{background:var(--paper);color:var(--ink);font:500 15px/1.6 Manrope,Arial,sans-serif}
+button,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none}
+button{background:none;padding:0;border:0}
+button:focus-visible,a:focus-visible{outline:3px solid var(--cobalt);outline-offset:4px}
+[hidden]{display:none!important}
+h1,h2,h3,.stat,.closing span{font:400 1em/1 var(--serif);letter-spacing:-.025em}
+.mono,nav button,nav .mono,.strip,.tag,.lesson,small{font:500 10px/1.5 "JetBrains Mono","Courier New",monospace;text-transform:uppercase;letter-spacing:.15em}
+.hero{height:100svh;min-height:650px;overflow:hidden;isolation:isolate;position:relative;background:var(--bg)}
+video,.wash{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ghost{white-space:nowrap;position:absolute;top:20vh;left:50%;transform:translateX(-50%);font:400 clamp(90px,12.5vw,270px)/.8 var(--serif);color:var(--ghost);mix-blend-mode:darken;opacity:0;letter-spacing:.01em;transition:opacity 1.6s var(--ease),letter-spacing 2.4s var(--ease);--fade:linear-gradient(180deg,#000 0%,#000 78%,rgba(0,0,0,.6) 92%,rgba(0,0,0,.35) 100%);mask-image:var(--fade);-webkit-mask-image:var(--fade)}
+.playing .ghost{opacity:1;letter-spacing:-.02em}
+.is-fanned .ghost{opacity:0;transition-duration:1.4s}
+.wash{background:
+linear-gradient(90deg,color-mix(in srgb,var(--bg) 82%,transparent),color-mix(in srgb,var(--bg) 40%,transparent) 30%,transparent 44%),
+linear-gradient(270deg,color-mix(in srgb,var(--bg) 70%,transparent),transparent 34%),
+linear-gradient(color-mix(in srgb,var(--bg) 62%,transparent),transparent 13%),
+linear-gradient(0deg,color-mix(in srgb,var(--bg) 55%,transparent),transparent 23%)}
+.rv,.rise{opacity:0;transform:translateY(18px);filter:blur(6px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease);pointer-events:none}
+.is-revealed .rv,.rise.in{opacity:1;transform:none;filter:none;transition-delay:calc(var(--d,0)*90ms);pointer-events:auto}
+.hero:not(.is-revealed) .rv,.hero:not(.playing) .ghost{visibility:hidden;transition:none}
+nav,.links,.account,.brand,.actions,.trust,.strip,.tag,.closing,.pill,.faces,.legend{display:flex;align-items:center}
+nav,.strip{position:absolute;left:var(--g);right:var(--g);justify-content:space-between}
+nav{top:28px;z-index:2}
+.brand{font-weight:700;letter-spacing:.22em;gap:11px;font-size:16px}
+.links,.location{position:absolute;left:50%;translate:-50% 0;white-space:nowrap}
+.links{gap:clamp(14px,2.4vw,44px)}
+.account{gap:24px}
+.links a:hover,nav button:hover,.watch:hover{color:var(--cobalt)}
+.pill{justify-content:center;gap:12px;border-radius:99px;padding:13px 22px;font-weight:700;white-space:nowrap;transition:box-shadow .25s,translate .25s}
+.pill:hover{translate:0 -2px;box-shadow:0 7px 20px #10201f26}
+.dark,.dark:hover{background:var(--ink);color:var(--paper)}
+.stage{position:absolute;inset:0 var(--g);display:flex;align-items:center;justify-content:space-between;padding-top:152px}
+.copy{width:min(470px,36vw)}
+.eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.eyebrow:before{content:"";width:28px;height:1px;background:currentColor}
+h1{font-size:clamp(44px,5vw,76px);line-height:.95}
+em{color:var(--cobalt)}
+.lede{max-width:355px;margin:21px 0 27px;color:var(--ink-2);text-wrap:pretty}
+.actions{gap:clamp(12px,1.7vw,30px);font-size:13px}
+.gold{background:linear-gradient(115deg,#c59539,var(--gold-2) 50%,#c39034);box-shadow:inset 0 1px 1px #ffedb880,0 5px 16px #7c53151f;padding:9px 10px 9px 22px;gap:18px;font-size:14px}
+.gold:after{content:"→";font:20px Arial;display:grid;place-items:center;width:34px;height:34px;border-radius:100%;background:var(--ink);color:var(--paper)}
+.watch{border-bottom:1px solid;font-weight:700;white-space:nowrap}
+.cluster{width:min(400px,34vw)}
+.trust{gap:14px;margin-bottom:20px;font-size:9px}
+.faces i{width:29px;height:29px;border:2px solid var(--bg);border-radius:50%;background:linear-gradient(140deg,#a3cddd,var(--cobalt) 60%,#0c2247)}
+.faces i+i{margin-left:-8px;background:linear-gradient(140deg,#cbeab9,var(--emerald) 55%,var(--ink))}
+.faces i:nth-child(3){background:linear-gradient(140deg,#fff3cc,var(--gold) 65%,#683d16)}
+.faces i:last-child{background:linear-gradient(140deg,var(--gold-2),var(--emerald),var(--cobalt))}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card,.anatomy,.stats{background:linear-gradient(145deg,var(--panel-2),var(--panel));color:var(--paper)}
+.card{border-radius:21px;padding:13px;box-shadow:0 20px 42px -10px #071e1d55,inset 0 1px 1px #ffffff26;text-align:left;min-width:0}
+.card+ .card{translate:0 18px}
+.tag,.legend{justify-content:space-between;font-size:9px}
+.tag{padding:3px 2px 12px}
+.tag span,.anatomy .mono,.stats small,.legend{color:var(--gold-2)}
+.thumb{position:relative;display:block;border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 52% 35%,var(--cobalt),#082f51 38%,var(--emerald) 70%,var(--panel))}
+.card+ .card .thumb{background:repeating-radial-gradient(ellipse at 35% 42%,#10203e,var(--cobalt) 14%,var(--emerald) 22%,#a98639 29%,#143732 36%)}
+canvas{display:block;width:100%;opacity:0;transition:opacity .7s}
+canvas.ready{opacity:1}
+.caption{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,#071715d9);padding:26px 11px 10px;font-size:12px}
+.stat{display:block;font-size:clamp(22px,2.25vw,34px);margin:16px 2px 13px}
+.dots{display:block;background:var(--gold-2);width:5px;height:5px;border-radius:50%;box-shadow:10px 0 #ffffff45,20px 0 #ffffff45;margin:0 3px 5px}
+.strip{bottom:26px;border-top:1px solid var(--line);padding-top:17px}
+.strip i{font:italic 21px var(--serif);text-transform:none;letter-spacing:0;margin-left:12px;vertical-align:middle}
+.glass{background:#ffffff55;border:1px solid #ffffff96;backdrop-filter:blur(15px);padding:10px 18px}
+#play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:13px;z-index:4}
+.notes{background:linear-gradient(var(--bg),var(--paper) 220px);padding:120px var(--g) 85px}
+.inner{max-width:1350px;margin:auto}
+.intro{display:grid;grid-template-columns:1.4fr 1fr;align-items:end;gap:7%;margin-bottom:54px}
+.intro b{color:var(--gold);margin-right:14px}
+h2{font-size:clamp(40px,5.2vw,78px);margin-top:22px}
+.intro p{font-size:16px;max-width:465px;padding-bottom:5px}
+.rise{transform:translateY(28px);filter:none}
+.grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:16px}
+article{border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.45);padding:clamp(22px,2.4vw,40px);overflow:hidden}
+article .mono{color:var(--ink-3)}
+h3{font-size:clamp(30px,2.7vw,46px);margin:26px 0 12px}
+article p{opacity:.84;font-size:14px}
+.anatomy{grid-row:span 2;display:flex;flex-direction:column}
+.anatomy h3{font-size:clamp(42px,4.2vw,65px)}
+#fan{width:100%;margin:auto 0 12px;padding-top:25px}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.7s var(--ease) .35s}
+.in .draw{stroke-dashoffset:0}
+.plume{transform-origin:200px 206px;transform:rotate(0deg);transition:transform 1.8s var(--ease) .25s}
+.in .plume{transform:rotate(var(--angle))}
+.legend{border-top:1px solid #ffffff24;padding-top:14px}
+.swatches{display:flex;gap:6px;margin-top:24px}
+.swatches i,.spectrum{height:24px;flex:1;border-radius:20px;background:var(--cobalt);position:relative;overflow:hidden}
+.swatches i:nth-child(2){background:var(--emerald)}
+.swatches i:last-child{background:var(--gold)}
+.swatches i:after,.spectrum:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 24%,#fff8,transparent 76%);transform:translateX(-100%)}
+.swatches i:hover:after,.in .spectrum:after{animation:glint 1s infinite}
+@keyframes glint{to{transform:translateX(100%)}}
+.lesson{margin-top:24px;color:var(--emerald);font-size:9px}
+.home{grid-column:span 2;display:flex;align-items:center;justify-content:space-between;gap:6%}
+.home svg{width:27%;flex:none;animation:turn 38s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-radius:22px;margin:16px 0 72px;padding:32px 0}
+.stats>div{padding:0 3vw;border-left:1px solid #ffffff24}
+.stats>div:first-child{border:0}
+.stats .stat{font-size:clamp(35px,3.4vw,54px);margin:12px 0 18px}
+.stats i{color:var(--gold-2)}
+.stats sub{font:12px Manrope,Arial,sans-serif;vertical-align:baseline;opacity:.7}
+.ruler,.spectrum,.pips,.arc{display:block;width:100%;height:14px}
+.ruler{background:repeating-linear-gradient(90deg,#ffffff66 0 1px,transparent 1px 5%);border-bottom:1px solid #ffffff45}
+.ruler:after{content:"";display:block;width:0;height:100%;border-bottom:3px solid var(--gold-2);transition:width 1.6s var(--ease) .4s}
+.in .ruler:after{width:80%}
+.spectrum{background:linear-gradient(90deg,var(--cobalt),var(--emerald),var(--gold));height:9px}
+.in .spectrum:after{animation-duration:3.5s}
+.pips{display:flex;gap:8px}
+.pips i{background:var(--gold-2);border-radius:100%;width:11px;height:11px;scale:0;transition:scale .5s var(--ease) calc(.35s + var(--n)*.12s)}
+.in .pips i{scale:1}
+.closing{justify-content:space-between;gap:28px}
+.closing span{font-size:clamp(34px,3.6vw,64px)}
+dialog{background:var(--paper);border:none;padding:36px;border-radius:22px;color:var(--ink);width:min(460px,94vw)}
+dialog::backdrop{background:#07191888;backdrop-filter:blur(7px)}
+dialog p{margin:20px 0}
+.close{position:absolute;right:20px;top:12px;font-size:26px}
+@media(min-width:901px){.copy,.trust,.links,.location{text-shadow:0 0 5px var(--bg),0 0 14px var(--bg)}.copy{position:relative;isolation:isolate}.copy:before{content:"";position:absolute;inset:-25% -6% -25% -40%;background:radial-gradient(ellipse,color-mix(in srgb,var(--bg) 70%,transparent),transparent 72%);z-index:-1}.pill{text-shadow:none}}
+@media(max-width:1050px){.actions{font-size:12px}.gold{gap:10px;padding-left:16px}.links{gap:13px}}
+@media(max-width:900px){
+ :root{--g:16px}
+ .hero{display:flex;flex-direction:column;height:auto;min-height:100svh;padding:46svh 16px 20px}
+ video,.wash{height:52svh}
+ .wash{background:linear-gradient(0deg,var(--bg),transparent 38%)}
+ .ghost{font-size:14.8vw;top:12vh}
+ nav{top:16px}.brand{font-size:13px;gap:6px}.links,.external-profile,.location{display:none}
+ nav .pill{padding:11px 15px;font-size:9px}
+ #play{top:26svh}
+ .stage,.strip{position:relative;inset:auto;width:100%;max-width:520px;margin:auto}
+ .stage{flex-direction:column;padding:0;gap:36px}
+ .copy,.cluster{width:100%}
+ h1{font-size:clamp(44px,11.8vw,66px)}
+ .eyebrow{margin-bottom:15px}.lede{margin:16px 0 20px}
+ .actions{flex-wrap:wrap;gap:16px}
+ .cards{gap:10px}.card{padding:10px;border-radius:18px}.card+ .card{translate:none}
+ .trust{margin-bottom:12px;font-size:8px}
+ .strip{margin-top:36px;font-size:8px}.strip i{font-size:17px;margin-left:5px}
+ .notes{padding:80px 16px 56px}.intro,.grid{grid-template-columns:1fr}.intro{gap:20px;margin-bottom:30px}
+ .anatomy,.home{grid-area:auto}.home svg{width:24%}#fan{max-width:420px;align-self:center}
+ .stats{grid-template-columns:1fr 1fr;row-gap:32px;margin-bottom:42px}
+ .stats>div{padding:0 16px}.stats>div:nth-child(3){border:none}.stats sub{display:block;font-size:10px}
+ .closing{align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}.ghost{display:none}}
+dialog .actions{flex-wrap:wrap;gap:10px}
+dialog .pill{white-space:normal;text-align:left}
+.card .stat{font-size:clamp(20px,2vw,31px)}
+@media(max-width:1100px){.brand{font-size:13px;letter-spacing:.13em}.links{gap:10px}.links,.links button{font-size:9px}}
+@media(max-width:420px){.brand{font-size:11px}.account .pill{padding:10px;font-size:8px}.eyebrow{font-size:8px}.caption{font-size:10px}.tag{letter-spacing:.08em}.card .stat{font-size:19px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero" id="hero">
+<video src="https://thinkingods.com/demos/peacock-hero/hero.mp4" muted autoplay playsinline preload="auto" crossorigin="anonymous" aria-label="An Indian peacock lands on a branch and opens its train"></video>
+<div class="ghost" aria-hidden="true">ANUSH RAJAN</div><div class="wash"></div>
+<nav class="rv" style="--d:0">
+<a class="brand" href="#hero"><svg width="29" height="40" viewBox="0 0 30 42" aria-hidden="true"><path d="M15 25v16" stroke="currentColor" stroke-width="2"/><ellipse cx="15" cy="17" rx="14" ry="16" fill="#B8862A"/><ellipse cx="15" cy="19" rx="11" ry="12" fill="#0E7A5F"/><ellipse cx="15" cy="21" rx="7" ry="8" fill="#1F55A8"/></svg>ANUSH S. RAJAN</a>
+<div class="links mono"><a href="#about">About</a><button data-view="projects">Projects</button><button data-view="experience">Experience</button><button data-view="skills">Skills</button></div>
+<div class="account"><a class="external-profile mono" href="https://www.linkedin.com/in/anush-rajan-859546221/" target="_blank" rel="noopener">LinkedIn ↗</a><a class="pill dark mono" href="mailto:anush.rajan@emory.edu">Contact me</a></div>
+</nav>
+<div class="stage">
+<div class="copy">
+<div class="eyebrow mono rv" style="--d:1">Business analytics · Emory University</div>
+<h1 class="rv" style="--d:2">Anush S. Rajan<br><em>Data Analytics</em></h1>
+<p class="lede rv" style="--d:3">I’m an MSBA student at Emory’s Goizueta Business School. I build data tools in Python,R, and SQL, with a growing interest in applying data analytics to different industries.</p>
+<div class="actions rv" style="--d:4"><button class="pill gold" data-view="projects">View projects</button><a class="watch" href="https://www.linkedin.com/in/anush-rajan-859546221/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</div>
+<div class="cluster">
+<div class="trust mono rv" style="--d:5"><div class="faces" aria-hidden="true"><i></i><i></i><i></i><i></i></div>Selected projects · 2026</div>
+<div class="cards">
+<button class="card rv" style="--d:6" data-view="airbnb"><span class="tag">Data app <span>/ 01</span></span><span class="thumb"><canvas width="480" height="480" data-crop="0.50,0.42,0.18"></canvas><span class="caption">NYC Airbnb</span></span><span class="stat">29,918 listings</span><span class="dots"></span></button>
+<button class="card rv" style="--d:7" data-view="diagnosis"><span class="tag">ML model <span>/ 02</span></span><span class="thumb"><canvas width="480" height="480" data-crop="0.36,0.30,0.22"></canvas><span class="caption">Breast cancer</span></span><span class="stat">569 cases</span><span class="dots"></span></button>
+</div></div></div>
+<div class="strip rv" style="--d:8"><span>Portfolio <i>Analytics</i></span><span class="location">Atlanta, GA · Emory MSBA ’27</span><button class="pill glass" id="replay"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 2v5h5M2 7a6 6 0 1 1 1 5"/></svg>Replay</button></div>
+<button class="pill glass" id="play" hidden>▶ Play intro</button>
+</section>
+<section class="notes" id="about"><div class="inner">
+<header class="intro rise"><div><div class="mono"><b>02</b>Field notes — About me</div><h2>From aerospace engineering to <em>analytics.</em></h2></div>
+<p>At Illinois, I tested jet-thrust models against measurements from the lab. At Emory, I’m asking similar questions about the limits of a prediction. How much data makes a fair comparison? Which mistakes matter most to the person using the results?</p></header>
+<div class="grid">
+<article class="rise anatomy"><div class="mono">Note 01 · Education</div><h3>Engineering at Illinois. Analytics at Emory.</h3><p>I earned my B.S. in Aerospace Engineering with a Business minor at the University of Illinois Urbana-Champaign in May 2026. I’m now pursuing an M.S. in Business Analytics at Emory University’s Goizueta Business School, graduating in December 2027.</p>
+<svg id="fan" viewBox="0 0 400 216" role="img" aria-label="A train of feathers opens into a semicircle">
+<defs><g id="spot"><ellipse rx="11" ry="16" fill="#ba923f"/><ellipse cy="1" rx="8" ry="12" fill="#0e7a5f"/><ellipse cy="3" rx="6" ry="8" fill="#1f55a8"/><ellipse cy="5" rx="3" ry="5" fill="#10201f"/></g></defs>
+<path class="draw" pathLength="1" d="M4 206a196 196 0 0 1 392 0" stroke="#E2B85A" fill="none"/></svg>
+<div class="legend mono">UIUC · 2026 <span>→</span> Emory · 2027</div></article>
+<article class="rise" style="--d:1"><div class="mono">Note 02 · Leadership</div><h3>MSBA board treasurer</h3><p>I track event budgets and expenses in Excel and wrote two guides to help board members plan purchases and follow spending rules.</p><div class="swatches"><i title="Cobalt"></i><i title="Emerald"></i><i title="Bronze"></i></div></article>
+<article class="rise" style="--d:2"><div class="mono">Note 03 · Teaching</div><h3>Course assistant</h3><p>At Illinois, I graded work for more than 60 students in AE 323 and worked with the teaching team to review recurring errors.</p><div class="lesson">University of Illinois · Spring 2025</div></article>
+<article class="rise home" style="--d:3"><div><div class="mono">Note 04 · Interests</div><h3>People analytics</h3><p>I’m interested in how teams hire and support people. One question I’d like to explore is where applicants leave a hiring process and how that varies by role.</p></div>
+<svg viewBox="-85 -85 170 170" fill="none" stroke="#B8862A" aria-hidden="true"><circle r="81" stroke-dasharray="1 5"/><ellipse rx="63" ry="74"/><ellipse rx="56" ry="67" stroke-width="5"/><ellipse rx="48" ry="58" stroke="#0E7A5F" stroke-width="9"/><ellipse rx="39" ry="48" stroke="#0E7A5F"/><ellipse rx="32" ry="40" fill="#1F55A8"/><ellipse rx="18" ry="24" fill="#10201F"/></svg></article>
+</div>
+<div class="stats rise">
+<div><small>NYC listings</small><span class="stat">29,918</span><span class="ruler"></span></div>
+<div><small>Yelp reviews</small><span class="stat">4,782</span><span class="pips"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i></span></div>
+<div><small>U.S. metros</small><span class="stat">97</span><span class="spectrum"></span></div>
+<div><small>Tumour cases</small><span class="stat"><i>569</i></span><svg class="arc" viewBox="0 0 140 14" preserveAspectRatio="none"><path class="draw" pathLength="1" d="M1 13Q70 -11 139 13" fill="none" stroke="#E2B85A" stroke-width="2"/></svg></div>
+</div>
+<div class="closing rise"><span>Let’s talk about <em>Summer 2027 internships.</em></span><a class="pill gold" href="mailto:anush.rajan@emory.edu">Email me</a></div>
+</div></section>
+</main>
+<dialog aria-labelledby="title"><button class="close" aria-label="Close">×</button><div class="mono">Anush S. Rajan / Portfolio</div><h3 id="title"></h3><p></p><div class="actions"></div></dialog>
+<script>
+const REVEAL_AT = 6.0;
+const FAN_OPEN = 7.0;
+const hero=document.querySelector('.hero'), video=hero.querySelector('video');
+const play=document.querySelector('#play'), replay=document.querySelector('#replay');
+const thumbs=hero.querySelectorAll('canvas'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let deadline,started=false,still=reduced.matches,attempt=0;
+function sample(){
+ try{
+  const c=document.createElement('canvas');c.width=c.height=1;
+  const ctx=c.getContext('2d'),w=video.videoWidth,h=video.videoHeight;
+  ctx.drawImage(video,.94*w,.12*h,.04*w,.04*h,0,0,1,1);
+  const rgb=Array.from(ctx.getImageData(0,0,1,1).data.slice(0,3));
+  const root=document.documentElement.style;
+  root.setProperty('--bg','rgb('+rgb.join(',')+')');
+  root.setProperty('--ghost','rgb('+rgb.map(v=>Math.round(v*.8)).join(',')+')');
+ }catch{}
+}
+function crop(){
+ if(video.readyState<2)return;
+ thumbs.forEach(c=>{
+  const [x,y,size]=c.dataset.crop.split(',').map(Number);
+  const w=video.videoWidth,h=video.videoHeight,s=w*size;
+  try{
+   c.getContext('2d').drawImage(video,w*x-s/2,h*y,s,s,0,0,480,480);
+   c.classList.add('ready');
+  }catch{}
+ });
+}
+function reveal(){
+ clearTimeout(deadline);
+ hero.classList.add('is-revealed');
+ crop();
+}
+function finish(){
+ play.hidden=true;
+ hero.classList.add('is-fanned');
+ reveal();
+}
+function arm(){clearTimeout(deadline);deadline=setTimeout(()=>{hero.classList.add('is-fanned');reveal()},12000)}
+function lastFrame(){
+ still=true;attempt++;video.pause();video.autoplay=false;
+ finish();
+ if(Number.isFinite(video.duration))video.currentTime=Math.max(0,video.duration-.001);
+}
+async function run(){
+ const id=++attempt;
+ play.hidden=true;video.muted=true;
+ try{await video.play()}catch{
+  if(id!==attempt||still)return;
+  if(video.error)finish();else play.hidden=false;
+ }
+}
+function start(){
+ if(started)return;
+ started=true;sample();
+ if(still)lastFrame();else run();
+}
+video.addEventListener('loadeddata',start);
+video.addEventListener('playing',()=>{
+ if(still){video.pause();return}
+ play.hidden=true;hero.classList.add('playing');
+});
+video.addEventListener('timeupdate',()=>{
+ if(!still&&!video.paused&&video.currentTime<REVEAL_AT&&!hero.classList.contains("is-revealed"))arm();
+ if(video.currentTime>=REVEAL_AT&&!hero.classList.contains('is-revealed'))reveal();
+ if(video.currentTime>=FAN_OPEN&&!hero.classList.contains("is-fanned")){hero.classList.add("is-fanned");crop()}
+});
+video.addEventListener('ended',finish);
+video.addEventListener('error',finish);
+video.addEventListener('seeked',()=>{if(still)finish()});
+function restart(){
+ still=false;hero.classList.remove('playing','is-revealed','is-fanned');
+ thumbs.forEach(c=>c.classList.remove('ready'));
+ arm();
+ if(video.error){started=false;video.load()}else video.currentTime=0;
+ run();
+}
+replay.onclick=restart;
+play.onclick=restart;
+reduced.addEventListener('change',e=>{if(e.matches)lastFrame()});
+arm();
+if(still)lastFrame();
+if(video.error)finish();else if(video.readyState>=2)start();
+
+const fan=document.querySelector('#fan');
+for(let i=-10;i<=10;i++){
+ const y=i%2?58:31;
+ fan.insertAdjacentHTML('beforeend','<g class="plume" style="--angle:'+i*8.45+'deg"><path class="draw" pathLength="1" d="M200 206Q165 '+y+' 200 '+y+'Q235 '+y+' 200 206V'+y+'" stroke="#79ab91" fill="none" stroke-width=".8"/><use href="#spot" x="200" y="'+y+'"/></g>');
+}
+const observer='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+ for(const item of entries)if(item.isIntersecting){item.target.classList.add('in');observer.unobserve(item.target)}
+},{threshold:.18}):null;
+document.querySelectorAll('.rise').forEach(el=>observer&&!reduced.matches?observer.observe(el):el.classList.add('in'));
+
+const modal=document.querySelector('dialog');
+const views={
+ projects:['Selected projects','Choose a project to see the question, my contribution and the results.'],
+ airbnb:['NYC Airbnb analytics','How does one rental compare with similar listings? I built a Streamlit app connected to MySQL on AWS RDS to explore 29,918 listings and 10.9 million listing-nights. I only showed revenue differences when at least 20 comparable listings had valid estimates. I also integrated a ChromaDB search tool for guest reviews.'],
+ diagnosis:['Breast cancer classification','I compared logistic regression and k-nearest neighbours using 569 cases. I reduced 30 predictors to 20 and checked which model missed fewer malignant cases. On the test set, logistic regression reached 87.5% recall for malignant cases and 93.6% accuracy. It missed 27.3% fewer malignant cases than kNN.'],
+ housing:['Rental markets in Tableau','My team built a dashboard comparing 97 U.S. metro areas from January 2021 through October 2026. Users can filter markets by gross rental yield and the monthly cost difference between buying and renting, then compare affordability across cities.'],
+ yelp:['Yelp review search','I built a Python chatbot that answers questions with citations from 4,782 reviews across six restaurants. I tested three ways to split reviews for retrieval in ChromaDB. Keeping each review intact scored 9.01 out of 10 for usefulness in my evaluation.'],
+ experience:['Experience','As treasurer of Emory’s MSBA Student Leadership Board, I manage event budgets and document purchasing procedures. At Illinois, I was a course assistant for AE 323. In the Aerodynamics & Propulsion Lab, I compared three jet-thrust models with eight experimental measurements.'],
+ skills:['Technical skills','I use Python, R and SQL for data analysis, pandas and scikit-learn for modelling, and Tableau, Altair and Streamlit for dashboards and apps. My data engineering projects have used MySQL, PySpark, Databricks and AWS.']
+};
+function show(key){
+ const [title,body]=views[key],actions=modal.querySelector('.actions');
+ modal.querySelector('h3').textContent=title;modal.querySelector('p').textContent=body;
+ actions.replaceChildren();
+ function add(label,target){
+  const b=document.createElement('button');b.className='pill dark';b.textContent=label;b.onclick=()=>show(target);actions.append(b);
+ }
+ if(key==='projects'){
+  add('NYC Airbnb','airbnb');add('Breast cancer classification','diagnosis');add('Rental markets','housing');add('Yelp review search','yelp');
+ }else add('All projects','projects');
+ if(!modal.open)modal.showModal();
+ modal.querySelector('.close').focus();
+}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>show(b.dataset.view));
+modal.querySelector('.close').onclick=()=>modal.close();
+modal.onclick=e=>{if(e.target===modal)modal.close()};
+</script>
+</body>
+</html>

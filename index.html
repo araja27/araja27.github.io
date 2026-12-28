@@ -163,6 +163,16 @@ dialog .pill{white-space:normal;text-align:left}
 @media(max-width:1100px){.brand{font-size:13px;letter-spacing:.13em}.links{gap:10px}.links,.links button{font-size:9px}}
 @media(max-width:420px){.brand{font-size:11px}.account .pill{padding:10px;font-size:8px}.eyebrow{font-size:8px}.caption{font-size:10px}.tag{letter-spacing:.08em}.card .stat{font-size:19px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+dialog .actions a.gold {
+  padding: 13px 22px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+dialog .actions a.gold::after {
+  content: none;
+}
 </style>
 </head>
 <body>
@@ -311,6 +321,22 @@ const observer='IntersectionObserver' in window?new IntersectionObserver(entries
 document.querySelectorAll('.rise').forEach(el=>observer&&!reduced.matches?observer.observe(el):el.classList.add('in'));
 
 const modal=document.querySelector('dialog');
+const projectLinks = {
+  airbnb: {
+    url: "https://github.com/araja27/NYC_Airbnb_Host_Intelligence_Platform",
+    label: "View on GitHub ↗"
+  },
+
+  diagnosis: {
+    url: "https://github.com/araja27/breast_cancer_classification",
+    label: "View on GitHub ↗"
+  },
+
+  housing: {
+    url: "https://public.tableau.com/views/EvaluatingSingle-FamilyRentalInvestmentOpportunitiesAcross97U_S_Markets/RentalInvestmentDashboard?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link",
+    label: "View Tableau Dashboard ↗"
+  }
+};
 const views={
  projects:['Selected projects','Choose a project to see the question, my contribution and the results.'],
  airbnb:['NYC Airbnb analytics','How does one rental compare with similar listings? I built a Streamlit app connected to MySQL on AWS RDS to explore 29,918 listings and 10.9 million listing-nights. I only showed revenue differences when at least 20 comparable listings had valid estimates. I also integrated a ChromaDB search tool for guest reviews.'],
@@ -329,7 +355,21 @@ function show(key){
  }
  if(key==='projects'){
   add('NYC Airbnb','airbnb');add('Breast cancer classification','diagnosis');add('Rental markets','housing');add('Yelp review search','yelp');
- }else add('All projects','projects');
+ } else {
+  if (projectLinks[key]) {
+    const link = document.createElement('a');
+
+    link.href = projectLinks[key].url;
+    link.textContent = projectLinks[key].label;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.className = 'pill gold';
+
+    actions.append(link);
+  }
+
+  add('All projects', 'projects');
+}
  if(!modal.open)modal.showModal();
  modal.querySelector('.close').focus();
 }

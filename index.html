@@ -261,7 +261,7 @@ dialog h3{margin-top:20px}
 <article class="project rise"><div class="mono">Python · MySQL · Streamlit</div><h3>NYC Airbnb Host Intelligence</h3><p>How does a rental compare with similar listings? Explore pricing, availability and guest reviews across 29,918 NYC listings.</p><footer><button class="pill dark" data-view="airbnb" aria-label="Details for NYC Airbnb Host Intelligence">View Details</button><a class="textlink" href="https://github.com/araja27/NYC_Airbnb_Host_Intelligence_Platform" target="_blank" rel="noopener">GitHub ↗</a></footer></article>
 <article class="project rise"><div class="mono">Python · scikit-learn</div><h3>Breast Cancer Classification</h3><p>Which model misses the fewest malignant cases? I compared six model configurations on the same 143 test cases.</p><footer><button class="pill dark" data-view="diagnosis" aria-label="Details for Breast Cancer Classification">View Details</button><a class="textlink" href="https://github.com/araja27/breast_cancer_classification" target="_blank" rel="noopener">GitHub ↗</a></footer></article>
 <article class="project rise"><div class="mono">Tableau · Housing analytics</div><h3>Rental Markets in Tableau</h3><p>Compare rental yields, ownership costs and affordability across 97 U.S. metropolitan areas.</p><footer><button class="pill dark" data-view="housing" aria-label="Details for Rental Markets in Tableau">View Details</button><a class="textlink" href="https://public.tableau.com/views/EvaluatingSingle-FamilyRentalInvestmentOpportunitiesAcross97U_S_Markets/RentalInvestmentDashboard" target="_blank" rel="noopener">View Dashboard ↗</a></footer></article>
-<article class="project rise"><div class="mono">R · Machine Learning</div><h3>Ad Click Probability Prediction</h3><p>How likely is someone to click an ad? My regression random forest reduced validation log loss by 9.8% compared with predicting the same click rate for every ad.</p><footer><button class="pill dark" data-view="adclick" aria-label="Details for Ad Click Probability Prediction">View Details</button></footer></article>
+<article class="project rise"><div class="mono">R · Machine Learning</div><h3>Ad Click Probability Prediction</h3><p>How likely is someone to click an ad? My regression random forest reduced validation log loss by 9.8% compared with predicting the same click rate for every ad.</p><footer><button class="pill dark" data-view="adclick" aria-label="Details for Ad Click Probability Prediction">View Details</button><a class="textlink" href="https://github.com/araja27/ad_click_probability_prediction" target="_blank" rel="noopener">GitHub ↗</a></footer></article>
 </div></div></section>
 <section id="contact"><div class="inner">
 <div class="split rise"><div><div class="kicker mono" data-number="07">Contact</div><h2>Let’s talk about <em>Summer 2027.</em></h2>
@@ -290,7 +290,7 @@ function sample(){
   const rgb=Array.from(ctx.getImageData(0,0,1,1).data.slice(0,3));
   const root=document.documentElement.style;
   root.setProperty('--bg','rgb('+rgb.join(',')+')');
-  root.setProperty('--ghost','rgb('+rgb.map(v=>Math.round(v*.8)).join(',')+')');
+  root.setProperty('--ghost','rgb('+rgb.map(v=>Math.round(v*.65)).join(',')+')');
  }catch{}
 }
 function crop(){
@@ -386,6 +386,10 @@ const projectLinks = {
     url: "https://public.tableau.com/views/EvaluatingSingle-FamilyRentalInvestmentOpportunitiesAcross97U_S_Markets/RentalInvestmentDashboard?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link",
     label: "View Tableau Dashboard ↗"
   }
+   adclick: {
+    url: "https://github.com/araja27/ad_click_probability_prediction",
+    label: "View on GitHub ↗"
+  },
 };
 const views={
  airbnb:['NYC Airbnb Host Intelligence & Guest Concierge','How does one rental compare with similar listings? I built a Streamlit app connected to MySQL on AWS RDS to explore 29,918 listings and 10.9 million listing-nights. I only showed revenue differences when at least 20 comparable listings had valid estimates. I also integrated a ChromaDB search tool for guest reviews.'],

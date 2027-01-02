@@ -7,7 +7,7 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap');
 :root{
- --bg:#E2E8E1;--paper:#F3F0E7;--ink:#10201F;--ink-2:#2E3D3A;--ink-3:#4E5E58;--line:rgba(16,32,31,.14);--ghost:#AEB7AD;--gold:#B8862A;--gold-2:#E2B85A;--cobalt:#1F55A8;--emerald:#0E7A5F;--panel:#0F1D1C;--panel-2:#172A28;
+ --bg:#E2E8E1;--paper:#F3F0E7;--ink:#10201F;--ink-2:#2E3D3A;--ink-3:#4E5E58;--line:rgba(16,32,31,.14);--ghost:#717470;--gold:#B8862A;--gold-2:#E2B85A;--cobalt:#1F55A8;--emerald:#0E7A5F;--panel:#0F1D1C;--panel-2:#172A28;
  --ease:cubic-bezier(.2,.7,.1,1);--serif:"Instrument Serif","Times New Roman",Georgia,serif;--g:4.4vw
 }
 *{box-sizing:border-box}
@@ -199,6 +199,15 @@ dialog h3{margin-top:20px}
 }
 @media(max-width:700px){.pair,.portfolio{grid-template-columns:1fr}.tools{gap:18px}.project footer{gap:14px}}
 @media(max-width:380px){.brand{font-size:10px;letter-spacing:.06em}.account{gap:8px}.account .pill{padding:9px}.account #toggle{font-size:9px}}
+/* Keep the intro clear until the interface appears */
+.hero .wash {
+  opacity: 0;
+  transition: opacity 1.5s var(--ease);
+}
+
+.hero.is-revealed .wash {
+  opacity: 1;
+}
 </style>
 </head>
 <body>
@@ -290,7 +299,7 @@ function sample(){
   const rgb=Array.from(ctx.getImageData(0,0,1,1).data.slice(0,3));
   const root=document.documentElement.style;
   root.setProperty('--bg','rgb('+rgb.join(',')+')');
-  root.setProperty('--ghost','rgb('+rgb.map(v=>Math.round(v*.65)).join(',')+')');
+  root.setProperty('--ghost','rgb('+rgb.map(v=>Math.round(v*.50)).join(',')+')');
  }catch{}
 }
 function crop(){
